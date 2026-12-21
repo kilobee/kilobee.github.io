@@ -137,7 +137,7 @@
       <li>Keep the app installed for 14 days and use it as you drive</li>
       <li>Every tester who finishes gets <strong>KiloBee Pro free for life</strong></li>
     </ul>
-    <form id="tester-form" class="tform" action="https://docs.google.com/forms/d/e/1FAIpQLSfcUJzNQKsuU6UamS9I_wSoEl5h5gpjnilNK2pqxIjfwk1EPA/formResponse" method="POST" target="tester-sink" novalidate>
+    <form id="t-form" class="tform" action="https://docs.google.com/forms/d/e/1FAIpQLSfcUJzNQKsuU6UamS9I_wSoEl5h5gpjnilNK2pqxIjfwk1EPA/formResponse" method="POST" target="tester-sink" novalidate>
       <label for="t-email">Your Gmail address</label>
       <input id="t-email" name="entry.421239501" type="email" autocomplete="email" placeholder="you@gmail.com" required>
       <span class="hint">Use the Gmail on your Android phone, so your test invite reaches the right account.</span>
@@ -171,7 +171,7 @@
   <section class="ios" id="iphone">
     <h2>On iPhone? Sign up early for iPhone testing</h2>
     <p>KiloBee is coming to iPhone too. Leave your details and we'll email you when iPhone testing opens.</p>
-    <form id="ios-form" class="tform" action="https://docs.google.com/forms/d/e/1FAIpQLSfdEcJ5xUMlr0jy8FOgtN-9MIIEpxUrsdkHWcizuVzDwtt2EQ/formResponse" method="POST" target="ios-sink" novalidate>
+    <form id="i-form" class="tform" action="https://docs.google.com/forms/d/e/1FAIpQLSfdEcJ5xUMlr0jy8FOgtN-9MIIEpxUrsdkHWcizuVzDwtt2EQ/formResponse" method="POST" target="ios-sink" novalidate>
       <label for="i-email">Your email address</label>
       <input id="i-email" name="entry.421239501" type="email" autocomplete="email" placeholder="you@example.com" required>
 
@@ -254,6 +254,19 @@ setupSignup('i');
     })
     .catch(function () { /* keep "Only 20 tester spots" */ });
 })();
+</script>
+<script>
+// Top buttons: scroll to their section themselves, so they work in every phone browser
+// (including WhatsApp's built-in browser, and when the same button is tapped twice)
+document.querySelectorAll('.choose a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+  });
+});
 </script>
 </body>
 </html>
