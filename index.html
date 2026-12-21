@@ -46,6 +46,17 @@
   .cta a { min-width: 220px; text-align: center; }
   .cta-note { color: #8A8A93; font-size: 14px; margin: 14px 0 0; }
   section[id] { scroll-margin-top: 16px; }
+  .choose { display: grid; grid-template-columns: repeat(2, 260px); gap: 14px 18px; justify-content: center; margin-top: 30px; }
+  .opt { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .opt .soon, .opt .soon-ios { margin: 0; padding: 7px 14px; font-size: 13px; white-space: nowrap; }
+  .opt .soon { background: rgba(255,214,10,0.12); color: var(--yellow); border: 1px solid var(--yellow); }
+  .opt .soon::before, .opt .soon-ios::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .opt .soon::before { background: var(--yellow); }
+  .opt .soon-ios::before { background: var(--soft); }
+  .opt .btn, .opt .btn-outline { box-sizing: border-box; width: 100%; height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 600px) {
+    .choose { grid-template-columns: minmax(0, 300px); gap: 26px; }
+  }
   .soon-ios { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); font-weight: 700; font-size: 13px; }
   .ios { margin-top: 20px; padding: 26px 22px; border-radius: 18px; border: 1px solid var(--line); }
   .ios h2 { font-size: 21px; margin: 0 0 8px; }
@@ -96,13 +107,15 @@
   <img class="logo" src="images/logo.png" alt="KiloBee">
   <p class="tagline">Everything a driver needs,<br>in one place.</p>
   <p class="intro">Vehicle checks, trips, fuel slips, deliveries and reports, all on your phone. Built for company drivers, couriers and anyone who needs a proper logbook.</p>
-  <div class="pills">
-    <span class="soon">Coming soon to Google Play</span>
-    <span class="soon-ios">iPhone version in development</span>
-  </div>
-  <div class="cta">
-    <a class="btn" href="#testers">Test on Android</a>
-    <a class="btn-outline" href="#iphone">iPhone: join the list</a>
+  <div class="choose">
+    <div class="opt">
+      <span class="soon">Coming soon to Google Play</span>
+      <a class="btn" href="#testers">Test on Android</a>
+    </div>
+    <div class="opt">
+      <span class="soon-ios">iPhone version in development</span>
+      <a class="btn-outline" href="#iphone">Join the iPhone list</a>
+    </div>
   </div>
 
   <ul class="features">
