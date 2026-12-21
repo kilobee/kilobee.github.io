@@ -36,6 +36,10 @@
   .tester h2 span { color: var(--yellow); }
   .spots { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--yellow); color: var(--yellow); font-weight: 700; font-size: 14px; }
   .spots.full { border-color: var(--soft); color: var(--soft); }
+  .soon-ios { display: block; width: fit-content; margin: 12px auto 0; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); font-weight: 700; font-size: 14px; }
+  .ios { margin-top: 20px; padding: 26px 22px; border-radius: 18px; border: 1px solid var(--line); }
+  .ios h2 { font-size: 21px; margin: 0 0 8px; }
+  .ios > p { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 0 auto 4px; max-width: 520px; }
   .tester p { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 0 auto 8px; max-width: 520px; }
   .tester ul { list-style: none; padding: 0; margin: 14px auto 20px; max-width: 420px; text-align: left; }
   .tester li { color: var(--white); font-size: 15px; line-height: 1.5; padding: 6px 0 6px 28px; position: relative; }
@@ -83,6 +87,7 @@
   <p class="tagline">Everything a driver needs,<br>in one place.</p>
   <p class="intro">Vehicle checks, trips, fuel slips, deliveries and reports, all on your phone. Built for company drivers, couriers and anyone who needs a proper logbook.</p>
   <div class="soon">Coming soon to Google Play</div>
+  <div class="soon-ios">iPhone version on the way</div>
 
   <ul class="features">
     <li><strong>Vehicle inspections</strong><span>Checklists with photos before every trip.</span></li>
@@ -134,6 +139,29 @@
     <small>Prefer email? Write to us at <a href="mailto:kilobee.app@gmail.com?subject=I%27d%20like%20to%20test%20KiloBee">kilobee.app@gmail.com</a></small>
   </section>
 
+  <section class="ios" id="iphone">
+    <h2>On iPhone? Sign up early for iPhone testing</h2>
+    <p>KiloBee is coming to iPhone too. Leave your details and we'll email you when iPhone testing opens.</p>
+    <form id="ios-form" class="tform" action="https://docs.google.com/forms/d/e/1FAIpQLSfdEcJ5xUMlr0jy8FOgtN-9MIIEpxUrsdkHWcizuVzDwtt2EQ/formResponse" method="POST" target="ios-sink" novalidate>
+      <label for="i-email">Your email address</label>
+      <input id="i-email" name="entry.421239501" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+      <label for="i-name">First name <em>(optional)</em></label>
+      <input id="i-name" name="entry.1791504035" type="text" autocomplete="given-name" placeholder="Your first name">
+
+      <label class="check consent"><input id="i-consent" type="checkbox" name="entry.1701849506" value="Yes, you may email me about KiloBee for iPhone. I can ask to be removed at any time." required> <span>Yes, you may email me about KiloBee for iPhone. I can ask to be removed at any time. See our <a href="privacy.html#testers">Privacy Policy</a>.</span></label>
+
+      <p class="error" id="i-error" role="alert"></p>
+      <button class="btn" type="submit" id="i-submit">Sign me up for iPhone testing</button>
+    </form>
+    <div class="thanks" id="i-thanks" hidden>
+      <div class="tick">✓</div>
+      <h3>You're on the iPhone list!</h3>
+      <p>We'll email you when KiloBee iPhone testing opens.</p>
+    </div>
+    <iframe name="ios-sink" id="ios-sink" title="" hidden></iframe>
+  </section>
+
   <div class="privacy"><strong>Your data stays on your phone.</strong> No account, no tracking. You decide what to send and who to send it to.</div>
 
   <section class="contact" id="contact">
@@ -149,27 +177,29 @@
   </footer>
 </main>
 <script>
-// Tester sign-up: checks the answers, then sends them to KiloBee's Google Form in the background
-(function () {
-  var form = document.getElementById('tester-form');
-  var err = document.getElementById('t-error');
-  var btn = document.getElementById('t-submit');
+// Sign-up boxes (Android testers and the iPhone list): check the answers, then send them to
+// the matching KiloBee Google Form in the background and show the thank-you message.
+function setupSignup(p) {
+  var form = document.getElementById(p + '-form');
+  var err = document.getElementById(p + '-error');
+  var btn = document.getElementById(p + '-submit');
   var sent = false;
   form.addEventListener('submit', function (e) {
-    var email = document.getElementById('t-email').value.trim();
-    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!ok) { e.preventDefault(); err.textContent = 'Please enter a valid Gmail address.'; return; }
-    if (!document.getElementById('t-consent').checked) { e.preventDefault(); err.textContent = 'Please tick the box so we can email you your test invite.'; return; }
+    var email = document.getElementById(p + '-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); err.textContent = 'Please enter a valid email address.'; return; }
+    if (!document.getElementById(p + '-consent').checked) { e.preventDefault(); err.textContent = 'Please tick the box so we can email you.'; return; }
     err.textContent = '';
     btn.disabled = true; btn.textContent = 'Sending...';
     sent = true;
   });
-  document.getElementById('tester-sink').addEventListener('load', function () {
+  document.getElementById(form.target).addEventListener('load', function () {
     if (!sent) return;
     form.hidden = true;
-    document.getElementById('t-thanks').hidden = false;
+    document.getElementById(p + '-thanks').hidden = false;
   });
-})();
+}
+setupSignup('t');
+setupSignup('i');
 </script>
 <script>
 // Live tester spots: reads ONLY the published "Count" tab of the sign-ups sheet (two numbers, no emails).
