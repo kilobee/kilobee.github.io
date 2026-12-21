@@ -34,6 +34,8 @@
   .tester { margin-top: 48px; padding: 28px 22px; border-radius: 18px; background: var(--tile); border: 1px solid var(--line); }
   .tester h2 { font-family: 'Archivo Black', Inter, sans-serif; font-size: clamp(22px, 4.6vw, 28px); margin: 0 0 10px; }
   .tester h2 span { color: var(--yellow); }
+  .spots { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--yellow); color: var(--yellow); font-weight: 700; font-size: 14px; }
+  .spots.full { border-color: var(--soft); color: var(--soft); }
   .tester p { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 0 auto 8px; max-width: 520px; }
   .tester ul { list-style: none; padding: 0; margin: 14px auto 20px; max-width: 420px; text-align: left; }
   .tester li { color: var(--white); font-size: 15px; line-height: 1.5; padding: 6px 0 6px 28px; position: relative; }
@@ -94,6 +96,7 @@
 
   <section class="tester" id="testers">
     <h2>Help us <span>test KiloBee</span></h2>
+    <div class="spots" id="spots">Only 20 tester spots</div>
     <p>Before KiloBee launches on Google Play, we're looking for drivers to try it for 14 days and tell us what they think.</p>
     <ul>
       <li>An Android phone and a Gmail address</li>
@@ -166,6 +169,31 @@
     form.hidden = true;
     document.getElementById('t-thanks').hidden = false;
   });
+})();
+</script>
+<script>
+// Live tester spots: reads ONLY the published "Count" tab of the sign-ups sheet (two numbers, no emails).
+// Shows "Only 20 tester spots" until 3 people have joined, then "12 of 20 spots left", and a waiting list when full.
+(function () {
+  var COUNT_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTF_w8Ki0uoTzKELpkSt2Buxk3zFtKNmCPHC7rkDiMvO3YP93ScBr2hrafMju4vVIAkocvFgs_rSSp/pub?gid=1317864591&single=true&output=csv';
+  var TOTAL = 20, SHOW_FROM = 3;
+  var el = document.getElementById('spots');
+  if (!el || COUNT_CSV.indexOf('http') !== 0) return;
+  fetch(COUNT_CSV + (COUNT_CSV.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+    .then(function (csv) {
+      var row = (csv.trim().split(/\r?\n/)[1] || '').split(',');
+      var left = parseInt(row[0], 10), joined = parseInt(row[1], 10);
+      if (isNaN(left) || isNaN(joined)) return;
+      if (left <= 0) {
+        el.textContent = 'All 20 spots taken. Join the waiting list';
+        el.className = 'spots full';
+        var b = document.getElementById('t-submit'); if (b) b.textContent = 'Join the waiting list';
+      } else if (joined >= SHOW_FROM) {
+        el.textContent = left + ' of ' + TOTAL + ' tester spots left';
+      }
+    })
+    .catch(function () { /* keep "Only 20 tester spots" */ });
 })();
 </script>
 </body>
