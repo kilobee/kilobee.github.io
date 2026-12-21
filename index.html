@@ -36,7 +36,17 @@
   .tester h2 span { color: var(--yellow); }
   .spots { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--yellow); color: var(--yellow); font-weight: 700; font-size: 14px; }
   .spots.full { border-color: var(--soft); color: var(--soft); }
-  .soon-ios { display: block; width: fit-content; margin: 12px auto 0; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); font-weight: 700; font-size: 14px; }
+  html { scroll-behavior: smooth; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-top: 30px; }
+  .pills .soon { margin-top: 0; padding: 7px 14px; font-size: 13px; background: rgba(255,214,10,0.12); color: var(--yellow); border: 1px solid var(--yellow); }
+  .pills .soon::before, .pills .soon-ios::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .pills .soon::before { background: var(--yellow); }
+  .pills .soon-ios::before { background: var(--soft); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+  .cta a { min-width: 220px; text-align: center; }
+  .cta-note { color: #8A8A93; font-size: 14px; margin: 14px 0 0; }
+  section[id] { scroll-margin-top: 16px; }
+  .soon-ios { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); font-weight: 700; font-size: 13px; }
   .ios { margin-top: 20px; padding: 26px 22px; border-radius: 18px; border: 1px solid var(--line); }
   .ios h2 { font-size: 21px; margin: 0 0 8px; }
   .ios > p { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 0 auto 4px; max-width: 520px; }
@@ -86,8 +96,14 @@
   <img class="logo" src="images/logo.png" alt="KiloBee">
   <p class="tagline">Everything a driver needs,<br>in one place.</p>
   <p class="intro">Vehicle checks, trips, fuel slips, deliveries and reports, all on your phone. Built for company drivers, couriers and anyone who needs a proper logbook.</p>
-  <div class="soon">Coming soon to Google Play</div>
-  <div class="soon-ios">iPhone version on the way</div>
+  <div class="pills">
+    <span class="soon">Coming soon to Google Play</span>
+    <span class="soon-ios">iPhone version in development</span>
+  </div>
+  <div class="cta">
+    <a class="btn" href="#testers">Test on Android</a>
+    <a class="btn-outline" href="#iphone">iPhone: join the list</a>
+  </div>
 
   <ul class="features">
     <li><strong>Vehicle inspections</strong><span>Checklists with photos before every trip.</span></li>
