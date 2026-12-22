@@ -107,6 +107,26 @@
   .contact p { color: var(--soft); font-size: 16px; margin: 0 0 16px; }
   .btn-outline { display: inline-block; padding: 12px 24px; border-radius: 999px; border: 2px solid var(--yellow); color: var(--yellow); font-weight: 700; font-size: 16px; text-decoration: none; }
   .btn-outline:hover { background: var(--yellow); color: var(--black); }
+  .plans { margin-top: 48px; padding: 26px 22px; border-radius: 18px; background: var(--tile); border: 1px solid var(--line); }
+  .plans h2 { font-family: 'Archivo Black', Inter, sans-serif; font-size: clamp(22px, 4.6vw, 28px); margin: 0 0 8px; }
+  .plans h2 span { color: var(--yellow); }
+  .plans > p { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 0 auto 18px; max-width: 520px; }
+  .ptable { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; table-layout: fixed; }
+  .ptable th, .ptable td { padding: 11px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.35; }
+  .ptable th { font-size: 13px; letter-spacing: .5px; color: var(--soft); font-weight: 700; }
+  .ptable th:nth-child(1) { width: 52%; }
+  .ptable th:nth-child(n+2), .ptable td:nth-child(n+2) { text-align: center; font-weight: 600; }
+  .ptable th.pro { color: var(--black); background: var(--yellow); border-radius: 10px 10px 0 0; }
+  .ptable td.pro { background: rgba(255,214,10,0.07); }
+  .ptable tr:last-child td { border-bottom: 0; }
+  .ptable tr:last-child td.pro { border-radius: 0 0 10px 10px; }
+  .ptable .yes { color: #22C55E; font-weight: 800; font-size: 18px; }
+  .ptable .no { color: #6B6B73; }
+  .plans .note { color: var(--white); font-weight: 700; font-size: 16px; margin: 18px 0 4px; }
+  .plans small { display: block; color: #8A8A93; font-size: 13px; line-height: 1.5; }
+  .plans small a { color: var(--yellow); text-decoration: none; }
+  @media (max-width: 420px) { .plans { padding: 24px 14px; } .ptable { font-size: 14px; } .ptable th:nth-child(1) { width: 44%; } .ptable th, .ptable td { padding: 10px 5px; } }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .contact .tform { margin-top: 10px; }
   .tform textarea { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--black); color: var(--white); font: inherit; font-size: 16px; resize: vertical; min-height: 120px; }
   .tform textarea:focus { outline: 2px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
@@ -152,6 +172,29 @@
     <li><strong>PDF reports</strong><span>Sent by WhatsApp or Email to management.</span></li>
   </ul>
 
+
+  <section class="plans" id="plans">
+    <h2>Free or <span>Pro</span></h2>
+    <p>Everything a driver needs is free. Pro adds more vehicles, unlimited reports and extras for professionals.</p>
+    <table class="ptable">
+      <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">FREE</th><th scope="col" class="pro">PRO</th></tr></thead>
+      <tbody>
+        <tr><td>Trips, inspections, fuel, parcels and incidents</td><td><span class="yes" aria-label="Included">✓</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+        <tr><td>Photos in reports</td><td><span class="yes" aria-label="Included">✓</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+        <tr><td>App lock (fingerprint or PIN)</td><td><span class="yes" aria-label="Included">✓</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+        <tr><td>Vehicles</td><td>1</td><td class="pro">Up to 5</td></tr>
+        <tr><td>PDF reports</td><td>5 a month</td><td class="pro">Unlimited</td></tr>
+        <tr><td>Month-end logbook</td><td>1 free</td><td class="pro">Unlimited</td></tr>
+        <tr><td>Spreadsheet export</td><td>1 free</td><td class="pro">Unlimited</td></tr>
+        <tr><td>Custom checklists</td><td><span class="no" aria-label="Not included">–</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+        <tr><td>Company logo on reports and photos</td><td><span class="no" aria-label="Not included">–</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+        <tr><td>Delivery signatures</td><td><span class="no" aria-label="Not included">–</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+        <tr><td>Backup</td><td>Manual</td><td class="pro">Automatic</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Start free. Pro prices will be announced at launch.</p>
+    <small>Incident reports are always free. Running a fleet? <a href="#business">See KiloBee Business →</a></small>
+  </section>
 
   <section class="tester" id="testers">
     <h2>Help us <span>test KiloBee</span></h2>
