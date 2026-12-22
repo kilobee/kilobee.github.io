@@ -107,6 +107,12 @@
   .contact p { color: var(--soft); font-size: 16px; margin: 0 0 16px; }
   .btn-outline { display: inline-block; padding: 12px 24px; border-radius: 999px; border: 2px solid var(--yellow); color: var(--yellow); font-weight: 700; font-size: 16px; text-decoration: none; }
   .btn-outline:hover { background: var(--yellow); color: var(--black); }
+  .contact .tform { margin-top: 10px; }
+  .tform textarea { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--black); color: var(--white); font: inherit; font-size: 16px; resize: vertical; min-height: 120px; }
+  .tform textarea:focus { outline: 2px solid var(--yellow); outline-offset: 1px; border-color: transparent; }
+  .tform .hint a { color: var(--soft); }
+  .mail-alt { color: #8A8A93 !important; font-size: 14px !important; margin: 18px 0 0 !important; }
+  .mail-alt a { color: var(--yellow); }
   .contact .email { display: block; margin-top: 12px; color: var(--white); font-size: 15px; user-select: all; }
   footer a { color: #B8B8C0; text-decoration: none; margin: 0 8px; }
   footer a:hover { color: var(--white); text-decoration: underline; }
@@ -260,9 +266,39 @@
 
   <section class="contact" id="contact">
     <h2>Questions or feedback?</h2>
-    <p>We'd love to hear from you.</p>
-    <a class="btn-outline" href="mailto:kilobee.app@gmail.com?subject=KiloBee">Email us</a>
-    <span class="email">kilobee.app@gmail.com</span>
+    <p>Found a problem or have an idea? We read every message.</p>
+    <form id="f-form" class="tform" action="https://docs.google.com/forms/d/e/1FAIpQLScZQI7xU6k9kkZd_-OO-ZxOvRHgdWUPfNcEz8iGKsOILEHLBQ/formResponse" method="POST" target="feedback-sink" novalidate>
+      <fieldset>
+        <legend>What would you like to tell us?</legend>
+        <label class="check"><input type="radio" name="entry.1380448560" value="I found a problem"> <span>I found a problem</span></label>
+        <label class="check"><input type="radio" name="entry.1380448560" value="I have an idea"> <span>I have an idea</span></label>
+        <label class="check"><input type="radio" name="entry.1380448560" value="I stopped using KiloBee"> <span>I stopped using KiloBee</span></label>
+        <label class="check"><input type="radio" name="entry.1380448560" value="Something else"> <span>Something else</span></label>
+      </fieldset>
+
+      <label for="f-message">Tell us more</label>
+      <textarea id="f-message" name="entry.855736653" rows="5" placeholder="What happened, or what's your idea? The more detail, the better we can help."></textarea>
+
+      <label for="f-phone">Which phone do you use? <em>(optional)</em></label>
+      <input id="f-phone" name="entry.914655515" type="text" placeholder="For example Samsung Galaxy A15">
+
+      <label for="f-name">Your first name <em>(optional)</em></label>
+      <input id="f-name" name="entry.1791504035" type="text" autocomplete="given-name" placeholder="Your first name">
+
+      <label for="f-email">Your email address <em>(optional)</em></label>
+      <input id="f-email" name="entry.421239501" type="email" autocomplete="email" placeholder="you@example.com">
+      <span class="hint">Only if you'd like us to reply. See our <a href="privacy.html#testers">Privacy Policy</a>.</span>
+
+      <p class="error" id="f-error" role="alert"></p>
+      <button class="btn" type="submit" id="f-submit">Send feedback</button>
+    </form>
+    <div class="thanks" id="f-thanks" hidden>
+      <div class="tick">✓</div>
+      <h3>Thanks for your message!</h3>
+      <p id="f-thanks-text">We read every message. If you left your email, we'll get back to you.</p>
+    </div>
+    <iframe name="feedback-sink" id="feedback-sink" title="" hidden></iframe>
+    <p class="mail-alt">Want to send screenshots, or prefer email? Write to <a href="mailto:kilobee.app@gmail.com?subject=KiloBee">kilobee.app@gmail.com</a></p>
   </section>
 
   <footer>
@@ -295,6 +331,33 @@ function setupSignup(p) {
 setupSignup('t');
 setupSignup('i');
 setupSignup('b');
+
+// Feedback box: a choice and a message are needed; name, phone and email are optional
+(function () {
+  var form = document.getElementById('f-form');
+  var err = document.getElementById('f-error');
+  var btn = document.getElementById('f-submit');
+  var sent = false;
+  form.addEventListener('submit', function (e) {
+    var kind = form.querySelector('input[name="entry.1380448560"]:checked');
+    var msg = document.getElementById('f-message').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    if (!kind) { e.preventDefault(); err.textContent = 'Please choose what your message is about.'; return; }
+    if (!msg) { e.preventDefault(); err.textContent = 'Please write your message.'; return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); err.textContent = 'Please check your email address, or leave it empty.'; return; }
+    err.textContent = '';
+    btn.disabled = true; btn.textContent = 'Sending...';
+    document.getElementById('f-thanks-text').textContent = email
+      ? "We read every message and we'll get back to you by email."
+      : "We read every message. You didn't leave an email, so we can't reply, but we'll use your feedback to improve KiloBee.";
+    sent = true;
+  });
+  document.getElementById('feedback-sink').addEventListener('load', function () {
+    if (!sent) return;
+    form.hidden = true;
+    document.getElementById('f-thanks').hidden = false;
+  });
+})();
 </script>
 <script>
 // Live tester spots: reads ONLY the published "Count" tab of the sign-ups sheet (two numbers, no emails).
