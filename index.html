@@ -87,6 +87,21 @@
   .thanks .tick { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%; background: var(--yellow); color: var(--black); font-size: 28px; font-weight: 700; line-height: 52px; }
   .thanks h3 { margin: 0 0 6px; font-size: 20px; }
   .tester small a { color: #B8B8C0; }
+  .biz { margin-top: 20px; padding: 26px 22px; border-radius: 18px; border: 2px solid var(--yellow); background: var(--tile); text-align: left; }
+  .biz-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .biz-head img { width: 56px; height: auto; display: block; }
+  .biz-head h2 { font-size: 24px; margin: 0; flex: 1; min-width: 160px; }
+  .biz-badge { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--yellow); color: var(--black); font-weight: 700; font-size: 13px; letter-spacing: .4px; }
+  .biz > p { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 12px 0 4px; }
+  .biz ul { list-style: none; padding: 0; margin: 12px 0 8px; }
+  .biz li { font-size: 16px; line-height: 1.5; padding: 6px 0 6px 30px; position: relative; }
+  .biz li::before { content: "✓"; position: absolute; left: 4px; color: #22C55E; font-weight: 700; }
+  .biz .tform { max-width: none; margin-top: 4px; }
+  .biz .thanks { text-align: center; }
+  .opt-biz { grid-column: 1 / -1; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 4px; }
+  .opt-biz .soon-biz { color: var(--soft); font-size: 14px; }
+  .opt-biz a { color: var(--yellow); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .opt-biz a:hover { text-decoration: underline; }
   .contact { margin-top: 20px; padding: 24px 22px; border-radius: 18px; border: 1px solid var(--line); }
   .contact h2 { font-size: 20px; margin: 0 0 6px; }
   .contact p { color: var(--soft); font-size: 16px; margin: 0 0 16px; }
@@ -115,6 +130,10 @@
     <div class="opt">
       <span class="soon-ios">iPhone version in development</span>
       <a class="btn-outline" href="#iphone">Join the iPhone list</a>
+    </div>
+    <div class="opt opt-biz">
+      <span class="soon-biz">Running a fleet? KiloBee Business is coming soon.</span>
+      <a href="#business">Get notified →</a>
     </div>
   </div>
 
@@ -191,6 +210,52 @@
     <iframe name="ios-sink" id="ios-sink" title="" hidden></iframe>
   </section>
 
+  <section class="biz" id="business">
+    <div class="biz-head">
+      <img src="images/business.svg" alt="" width="56" height="56">
+      <h2>KiloBee Business</h2>
+      <span class="biz-badge">COMING SOON</span>
+    </div>
+    <p>For companies running a fleet of vehicles and drivers.</p>
+    <ul>
+      <li>Everything in Pro</li>
+      <li>Unlimited vehicles and drivers</li>
+      <li>Manager dashboard with live updates: trips, deliveries, fuel and incidents</li>
+      <li>Company checklists sent to every driver</li>
+      <li>Fleet reports and spreadsheets for the whole company</li>
+    </ul>
+    <form id="b-form" class="tform" action="https://docs.google.com/forms/d/e/1FAIpQLSdpDwrONj-MEP9RElmhto7Czu4ujol2GVVjLQYKmcRYXfhHkw/formResponse" method="POST" target="biz-sink" novalidate>
+      <label for="b-email">Your email address</label>
+      <input id="b-email" name="entry.421239501" type="email" autocomplete="email" placeholder="you@company.com" required>
+      <span class="hint">We'll only use this to let you know when KiloBee Business is available.</span>
+
+      <label for="b-name">First name <em>(optional)</em></label>
+      <input id="b-name" name="entry.240584482" type="text" autocomplete="given-name" placeholder="Your first name">
+
+      <label for="b-company">Company name <em>(optional)</em></label>
+      <input id="b-company" name="entry.1791504035" type="text" autocomplete="organization" placeholder="Your company">
+
+      <fieldset>
+        <legend>How many vehicles does your company run? <em>(optional)</em></legend>
+        <label class="check"><input type="radio" name="entry.586064697" value="1-5"> <span>1–5</span></label>
+        <label class="check"><input type="radio" name="entry.586064697" value="6-20"> <span>6–20</span></label>
+        <label class="check"><input type="radio" name="entry.586064697" value="21-50"> <span>21–50</span></label>
+        <label class="check"><input type="radio" name="entry.586064697" value="More than 50"> <span>More than 50</span></label>
+      </fieldset>
+
+      <label class="check consent"><input id="b-consent" type="checkbox" name="entry.1701849506" value="Yes, you may email me when KiloBee Business is available. I can ask to be removed at any time." required> <span>Yes, you may email me when KiloBee Business is available. I can ask to be removed at any time. See our <a href="privacy.html#testers">Privacy Policy</a>.</span></label>
+
+      <p class="error" id="b-error" role="alert"></p>
+      <button class="btn" type="submit" id="b-submit">Notify me when it's ready</button>
+    </form>
+    <div class="thanks" id="b-thanks" hidden>
+      <div class="tick">✓</div>
+      <h3>You're on the Business list!</h3>
+      <p>We'll email you as soon as KiloBee Business is available.</p>
+    </div>
+    <iframe name="biz-sink" id="biz-sink" title="" hidden></iframe>
+  </section>
+
   <div class="privacy"><strong>Your data stays on your phone.</strong> No account, no tracking. You decide what to send and who to send it to.</div>
 
   <section class="contact" id="contact">
@@ -206,7 +271,7 @@
   </footer>
 </main>
 <script>
-// Sign-up boxes (Android testers and the iPhone list): check the answers, then send them to
+// Sign-up boxes (Android testers, the iPhone list and the Business list): check the answers, then send them to
 // the matching KiloBee Google Form in the background and show the thank-you message.
 function setupSignup(p) {
   var form = document.getElementById(p + '-form');
@@ -229,6 +294,7 @@ function setupSignup(p) {
 }
 setupSignup('t');
 setupSignup('i');
+setupSignup('b');
 </script>
 <script>
 // Live tester spots: reads ONLY the published "Count" tab of the sign-ups sheet (two numbers, no emails).
