@@ -141,6 +141,13 @@
     main { padding-top: 48px; }
     .features { grid-template-columns: 1fr; }
   }
+  .video { margin: 44px 0 8px; }
+  .video h2 { font-size: clamp(22px, 4.6vw, 30px); margin: 0 0 6px; }
+  .video h2 span { color: var(--yellow); }
+  .video p { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 0 auto 18px; }
+  .video video { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: #0A0A0A; }
+  .video .v-upright { display: none; max-width: 380px; margin: 0 auto; }
+  @media (max-width: 600px) { .video .v-wide { display: none; } .video .v-upright { display: block; } }
 </style>
 </head>
 <body>
@@ -172,6 +179,16 @@
     <li><strong>PDF reports</strong><span>Sent by WhatsApp or Email to management.</span></li>
   </ul>
 
+  <section class="video" id="video">
+    <h2>See KiloBee in <span>35 seconds</span></h2>
+    <p>What it does, and who it's for.</p>
+    <video class="v-wide" controls playsinline preload="none" poster="images/kilobee-video-poster.jpg" aria-label="KiloBee explainer video">
+      <source src="images/kilobee-video.mp4" type="video/mp4">
+    </video>
+    <video class="v-upright" controls playsinline preload="none" poster="images/kilobee-video-upright-poster.jpg" aria-label="KiloBee explainer video">
+      <source src="images/kilobee-video-upright.mp4" type="video/mp4">
+    </video>
+  </section>
 
   <section class="plans" id="plans">
     <h2>Free or <span>Pro</span></h2>
@@ -189,6 +206,7 @@
         <tr><td>Custom checklists</td><td><span class="no" aria-label="Not included">–</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
         <tr><td>Company logo on reports and photos</td><td><span class="no" aria-label="Not included">–</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
         <tr><td>Delivery signatures</td><td><span class="no" aria-label="Not included">–</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+        <tr><td>Customer delivery updates by WhatsApp or email</td><td><span class="no" aria-label="Not included">–</span></td><td class="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
         <tr><td>Backup</td><td>Manual</td><td class="pro">Automatic</td></tr>
       </tbody>
     </table>
